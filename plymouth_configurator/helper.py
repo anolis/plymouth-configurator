@@ -410,7 +410,7 @@ def cmd_preview(args) -> None:
         raise HelperError("A plymouth daemon is already running; stop it first.")
 
     log(f"Starting plymouthd with theme '{name}' for {args.seconds}s")
-    run([plymouthd, f"--kernel-command-line=plymouth.splash={name}", "--mode=boot",
+    run([plymouthd, f"--kernel-command-line=splash plymouth.splash={name}", "--mode=boot",
          "--no-boot-log"], env=env)
     try:
         run([plymouth, "--show-splash"], env=env, check=False)
